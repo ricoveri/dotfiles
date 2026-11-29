@@ -62,6 +62,7 @@ hl.define_submap("web", "reset", function()
 end)
 
 -- Mnemonics: SUPER + Q, release, then a letter. Q is for "quit/session".
+  o.bind("E", "Editor (VS Code): focus or open", { focus = "com.microsoft.VSCode", launch = "code" })
 o.bind("SUPER + Q", "Session mnemonics", hl.dsp.submap("session"))
 hl.define_submap("session", "reset", function()
   o.bind("L", "Lock screen", "omarchy-system-lock")
