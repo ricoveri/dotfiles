@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "model": "opusplan",
+  "model": "claude-sonnet-4-6",
   "hooks": {
     "SessionStart": [
       {
@@ -37,5 +37,6 @@
     "claude-sonnet-5": {
       "effortLevel": "medium"
     }
-  }
+  },
+  "editorMode": "vim"
 }
