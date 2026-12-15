@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Snap the active floating window to a screen edge: snap-float <h|j|k|l>
+# Also expands: h/l fill height, k/j fill width. Respects reserved areas (bars).
+w=$(hyprctl activewindow -j) || exit 0
+[ "$(jq -r '.floating' <<<"$w")" = true ] || exit 0
+m=$(hyprctl monitors -j | jq --argjson id "$(jq '.monitor' <<<"$w")" '.[] | select(.id==$id)')
+read -r mx my mw mh rl rt rr rb < <(jq -r '[.x,.y,(.width/.scale|floor),(.height/.scale|floor),.reserved[0],.reserved[1],.reserved[2],.reserved[3]]|@tsv' <<<"$m")
+read -r wx wy ww wh < <(jq -r '[.at[0],.at[1],.size[0],.size[1]]|@tsv' <<<"$w")
+# h/l: hug the side edge and fill the full usable height.
+# k/j: hug the top/bottom edge and fill the full usable width.
+uw=$((mw-rl-rr)); uh=$((mh-rt-rb))
+case $1 in
+  h) ww=$ww; wh=$uh; x=$((mx+rl));       y=$((my+rt)) ;;
+  l) ww=$ww; wh=$uh; x=$((mx+mw-rr-ww)); y=$((my+rt)) ;;
+  k) ww=$uw; wh=$wh; x=$((mx+rl));       y=$((my+rt)) ;;
+  j) ww=$uw; wh=$wh; x=$((mx+rl));       y=$((my+mh-rb-wh)) ;;
+  *) exit 1 ;;
+esac
+hyprctl dispatch "hl.dsp.window.resize({ x = $ww, y = $wh })" >/dev/null
+hyprctl dispatch "hl.dsp.window.move({ x = $x, y = $y })" >/dev/null

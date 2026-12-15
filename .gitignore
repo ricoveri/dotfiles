@@ -138,6 +138,7 @@
 !.local/bin/
 !.local/bin/dot-bootstrap
 !.local/bin/herdr-plugins-sync
+!.local/bin/snap-float
 
 # --- editor / OS cruft (under allowlisted trees) ---
 *.swp
