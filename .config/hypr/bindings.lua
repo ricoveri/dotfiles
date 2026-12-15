@@ -39,13 +39,18 @@ o.bind("SUPER + J", "Swap window down", hl.dsp.window.swap({ direction = "d" }))
 o.bind("SUPER + K", "Swap window up", hl.dsp.window.swap({ direction = "u" }))
 o.bind("SUPER + L", "Swap window to the right", hl.dsp.window.swap({ direction = "r" }))
 
--- Vim-style: SUPER + ALT + h/j/k/l moves focus left/down/up/right.
--- Replaces SUPER+ALT+K (was: tmux keybindings menu); that stays reachable from the Omarchy menu.
+-- Vim-style: SUPER + ALT + h/j/k/l snaps the active floating window to the left/bottom/top/right
+-- screen edge (see ~/.local/bin/snap-float). No-op on tiled windows.
+-- Replaces SUPER+ALT+h/j/k/l focus-by-direction and SUPER+ALT+K (was: tmux keybindings menu, still
+-- reachable from the Omarchy menu).
+hl.unbind("SUPER + ALT + H")
+hl.unbind("SUPER + ALT + J")
 hl.unbind("SUPER + ALT + K")
-o.bind("SUPER + ALT + H", "Focus left", hl.dsp.focus({ direction = "l" }))
-o.bind("SUPER + ALT + J", "Focus down", hl.dsp.focus({ direction = "d" }))
-o.bind("SUPER + ALT + K", "Focus up", hl.dsp.focus({ direction = "u" }))
-o.bind("SUPER + ALT + L", "Focus right", hl.dsp.focus({ direction = "r" }))
+hl.unbind("SUPER + ALT + L")
+o.bind("SUPER + ALT + H", "Snap floating window left", "snap-float h")
+o.bind("SUPER + ALT + J", "Snap floating window down", "snap-float j")
+o.bind("SUPER + ALT + K", "Snap floating window up", "snap-float k")
+o.bind("SUPER + ALT + L", "Snap floating window right", "snap-float l")
 
 -- SUPER + U maximizes the window (keeps gaps and bar, unlike SUPER+F fullscreen).
 o.bind("SUPER + U", "Maximize window", hl.dsp.window.fullscreen({ mode = "maximized" }))
@@ -57,17 +62,10 @@ o.bind("SUPER + W", "Web/window mnemonics", hl.dsp.submap("web"))
 hl.define_submap("web", "reset", function()
   o.bind("B", "Browser (Chrome): focus or open", { focus = "google-chrome", launch = "google-chrome-stable" })
   o.bind("T", "Terminal (ghostty): focus or open", "omarchy-launch-or-focus ghostty omarchy-launch-terminal")
+  o.bind("E", "Editor (VS Code): focus or open", { focus = "com.microsoft.VSCode", launch = "code" })
   o.bind("D", "Close window", hl.dsp.window.close())
   hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
--- Mnemonics: SUPER + Q, release, then a letter. Q is for "quit/session".
-  o.bind("E", "Editor (VS Code): focus or open", { focus = "com.microsoft.VSCode", launch = "code" })
-o.bind("SUPER + Q", "Session mnemonics", hl.dsp.submap("session"))
-hl.define_submap("session", "reset", function()
-  o.bind("L", "Lock screen", "omarchy-system-lock")
-  hl.bind("escape", hl.dsp.submap("reset"))
-end)
-
 -- vanyek: keynav clone (Wayland has no global hotkeys)
-o.bind("CTRL + semicolon", "vanyek", "vanyek start")
+o.bind("CTRL + apostrophe", "vanyek", "vanyek start")
